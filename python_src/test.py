@@ -1,10 +1,27 @@
 import sys
 import doctest
-this_module = sys.modules[__name__]
 
-def run_tests():
-    result = doctest.testmod(this_module)
-    print('knot_mutations: ' + repr(result))
+from . import certificate, query
 
-if __name__ == '__main__':
-    run_tests()
+modules = [certificate, query]
+
+
+def run_tests(verbose=False):
+    """
+    Run the doctests in every module listed in ``modules``.
+    Returns the total number of failures (0 means success).
+    """
+    failed = 0
+    for module in modules:
+        result = doctest.testmod(
+            module,
+            verbose=verbose,
+            optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS,
+        )
+        print(f"{module.__name__}: {result}")
+        failed += result.failed
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(run_tests(verbose="-v" in sys.argv))
