@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "knot_mutations"
-description = "Database of cusped hyperbolic manifolds triangulizable by <= 11 tetrahedra"
+description = "Database of Conway mutations of knots up to 16 crossings"
 authors = [
     {name = "Stavros Garoufalidis", email = "stavros@mpim-bonn.mpg.de"},
     {name = "Shana Li", email = "yl202@illinois.edu"},

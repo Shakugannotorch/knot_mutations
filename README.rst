@@ -1,4 +1,4 @@
-The database of Conway mutations of knots up to 16 crossings
+Database of Conway mutations of knots up to 16 crossings
 =================================================================================
 
 This repository stores the database of Conway mutation classes, along with certificates for each class, 
