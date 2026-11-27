@@ -1,6 +1,6 @@
 from __future__ import print_function
 import sys, sqlite3, re, os, random, spherogram, ast
-from .mutation_certificate import MutationCertificate
+from .certificate import Certificate
 
 # This module uses sqlite3 databases with multiple tables.
 # The path to the database file is specified at the module level.
@@ -42,14 +42,19 @@ def build_knot_with_chiral(name):
 
     K = spherogram.Link(name)
 
-    return K.mirror() if is_mirror else K
+    if is_mirror:
+        K = K.mirror()
+        K.name = name + "@Mirror"
+
+    return K
 
 
-def mutation_lookup(name, build=True):
+def lookup(name, build=True):
     """
     Returns the mutation class the given knot is in.
 
-    TODO: some doc tests
+    >>> lookup('11n34')
+
     """
 
     if name[0] == "K":
@@ -74,7 +79,7 @@ def mutation_lookup(name, build=True):
         if not build:
             return ans
         else:
-            return {K: build_knot_with_chiral(K) for K in ans}
+            return tuple(build_knot_with_chiral(K) for K in ans)
     except sqlite3.Error as e:
         raise e
     except IndexError as e:
@@ -83,11 +88,16 @@ def mutation_lookup(name, build=True):
         cursor.close()
 
 
-def mutation_certs_from(src_name, build=True):
+def certs_from(src_name, build=True):
     """
     Return all known mutation certificates with source being the given knot.
 
-    TODO: some doc tests
+    >>> certs_from('11n34')
+    [Mutation cert from 11n34 to 11n42 with 5 + 6 crossings]
+
+    >>> certs_from('12n224')
+    [Mutation cert from 12n224@Mirror to 12n62 with 5 + 7 crossings,
+     Mutation cert from 12n224@Mirror to 12n66 with 5 + 7 crossings]
     """
 
     if src_name[0] == "K":
@@ -115,7 +125,7 @@ def mutation_certs_from(src_name, build=True):
         if not build:
             return certs
         else:
-            return [MutationCertificate(cert) for cert in certs]
+            return [Certificate(cert) for cert in certs]
     except sqlite3.Error as e:
         raise e
     except IndexError as e:
@@ -126,7 +136,7 @@ def mutation_certs_from(src_name, build=True):
         cursor.close()
 
 
-def iter_certificates(build=True):
+def iter_certs(build=True):
     """
     Iterates through all certificates stored in the database.
 
@@ -142,6 +152,6 @@ def iter_certificates(build=True):
         if not build:
             yield cert
         else:
-            yield MutationCertificate(cert)
+            yield Certificate(cert)
 
     cursor.close()

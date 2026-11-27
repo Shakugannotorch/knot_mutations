@@ -32,7 +32,7 @@ class Clean(Command):
         for dir in ["build", "dist"] + glob.glob("*.egg-info"):
             if os.path.exists(dir):
                 shutil.rmtree(dir)
-        for file in glob.glob("manifold_src/*.sqlite"):
+        for file in glob.glob("data/*.sqlite"):
             os.remove(file)
 
 
@@ -75,7 +75,7 @@ class Release(Command):
     def run(self):
         pythons = os.environ.get("RELEASE_PYTHONS", sys.executable).split(",")
         check_call([pythons[0], "setup.py", "clean"])
-        check_call([pythons[0], "setup.py", "bdist_wheel", "--universal"])
+        check_call([pythons[0], "setup.py", "bdist_wheel"])
         check_call([pythons[0], "setup.py", "sdist"])
         if self.install:
             for python in pythons:
@@ -95,7 +95,7 @@ class PipInstall(Command):
         python = sys.executable
         check_call([python, "setup.py", "build"])
         if not self.no_build_wheel:
-            check_call([python, "setup.py", "bdist_wheel", "--universal"])
+            check_call([python, "setup.py", "bdist_wheel"])
         egginfo = "knot_mutations.egg-info"
         if os.path.exists(egginfo):
             shutil.rmtree(egginfo)
@@ -143,7 +143,6 @@ setup(
     packages=["knot_mutations", "knot_mutations/sqlite_files"],
     package_dir={"knot_mutations": "python_src", "knot_mutations/sqlite_files": "data"},
     package_data={"knot_mutations/sqlite_files": sqlite_files},
-    install_requires=["spheorgram>=2.5a1", "snappy_16_knots>=1.21"],
     ext_modules=[],
     zip_safe=False,
     cmdclass={

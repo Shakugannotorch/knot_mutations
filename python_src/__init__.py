@@ -1,15 +1,15 @@
-__version__ = "0.11"
+__version__ = "0.20"
 
 
 def version():
     return __version__
 
 
-from .mutation_certificate import MutationCertificate
+from .certificate import Certificate
 
 from .query import (
-    mutation_lookup,
-    mutation_certs_from,
+    lookup,
+    certs_from,
     iter_certificates,
     build_knot_with_chiral,
 )

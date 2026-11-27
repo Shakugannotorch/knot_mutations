@@ -1,7 +1,7 @@
 import spherogram, ast
 
 
-class MutationCertificate:
+class Certificate:
 
     def __init__(self, cert_dict):
         self.src = cert_dict["src"]
