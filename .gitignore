@@ -1,0 +1,4 @@
+build
+dist
+.DS_Store
+knot_mutations.egg-info

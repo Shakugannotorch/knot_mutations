@@ -25,7 +25,8 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-    "snappy_manifolds>=1.4"
+    "spheorgram>=2.5a1", 
+    "snappy_16_knots>=1.21"
 ]
 
 [project.urls]
