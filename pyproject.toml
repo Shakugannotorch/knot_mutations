@@ -25,7 +25,7 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-    "spherogram @ git+https://github.com/3-manifolds/Spherogram.git@main",
+    "spherogram @ git+https://github.com/3-manifolds/Spherogram.git@master",
     "snappy_16_knots>=1.21"
 ]
 
