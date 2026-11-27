@@ -46,7 +46,7 @@ def conv_bdry(org_bdry, interior=True):
 
 def perform_mutation(tangle, mut_type):
     """
-    mutation axis conventions:
+    Mutation axis conventions:
     0 : axis perpendicular to the plane
     1 : vertical axis of the plane
     2 : horizontal axis of the plane

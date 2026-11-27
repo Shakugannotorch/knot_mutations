@@ -1,4 +1,4 @@
-__version__ = "0.20"
+__version__ = "0.23"
 
 
 def version():
@@ -10,6 +10,6 @@ from .certificate import Certificate
 from .query import (
     lookup,
     certs_from,
-    iter_certificates,
+    iter_certs,
     build_knot_with_chiral,
 )
