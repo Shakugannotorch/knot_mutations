@@ -1,9 +1,17 @@
 Database of Conway mutations of knots up to 16 crossings
 =================================================================================
 
-This repository stores the database of Conway mutation classes, along with certificates for each class, 
-of all prime knots up to 16 crossings, and includes the source code for the Python module :code:`knot_mutations` 
+This repository stores the database of Conway mutation classes and their certificates for all prime knots up to 16 crossings, accompanying the paper
+
+  Stavros Garoufalidis, Shana Yunsheng Li, Daniel Tubbenhauer, and Victor L. Zhang, *Table of mutant knots with at most 16 crossings*, `arXiv <todo>`_.
+
+and includes the source code for the Python module :code:`knot_mutations` 
 which packages them up for use.
+
+The code that generated the mutation data can be found at `knot-mutation-certificates <https://github.com/dustbringer/knot-mutation-certificates>`_.
+
+Installation
+========
 
 To install this package, do::
 
@@ -15,9 +23,14 @@ or, if you are using SageMath::
 
 The above command should be able to automatically install :code:`spheorgram` and :code:`snappy_16_knots`, which are prerequisites of this packgae, if they are not readily installed.
 
+Usage
+========
+
 The main functions of this module are::
 
+  is_chiral(name)
   lookup(name, build=True)
+  by_size(size, with_chiral=True, build=True)
   certs_from(src_name, build=True)
   iter_certs(build=True)
 
@@ -25,12 +38,71 @@ all at the top level of the module. To use this module, import it first::
 
   >>> import knot_mutations
 
+The following command reads the chirality of a given knot from our database::
+
+  >>> knot_mutations.is_chiral('4a1')
+  False
+  >>> knot_mutations.is_chiral('11n34')
+  True
+
 To lookup mutation classes::
 
+  >>> knot_mutations.lookup('4a1')
+  (<Link 4a1: 1 comp; 4 cross>,)
   >>> knot_mutations.lookup('11n34')
   (<Link 11n34: 1 comp; 11 cross>, <Link 11n42: 1 comp; 11 cross>)
+  >>> knot_mutations.lookup('12n365')
+  (<Link 12n364: 1 comp; 12 cross>, <Link 12n365@Mirror: 1 comp; 12 cross>)
+
+Plain string tuples of knot names are returned with the flag :code:`build=False`::
+
+  >>> knot_mutations.lookup('11n34', build=False)
+  ('11n34', '11n42')
+  >>> knot_mutations.lookup('12n365', build=False)
+  ('12n364', '12n365@Mirror')
+
+where we add a :code:`'@Mirror'` suffix if a chiral knot is mirrored in the class.
+The map forgetting the chirality of knots is applied by passing the flag :code:`with_chiral=False`::
+  
+  >>> knot_mutations.lookup('12n365', with_chiral=False, build=False)
+  ('12n364', '12n365')
+
+Forgetting the chirality may change sizes of mutation classes, for example::
+
+  >>> knot_mutations.lookup('14a506', build=False)
+  ('14a486', '14a506', '14a506@Mirror', '14a731')
+  >>> knot_mutations.lookup('14a506', with_chiral=False, build=False)
+  ('14a486', '14a506', '14a731')
+
+The method :code:`by_size` returns an iterator going through all mutation classes with the given size::
+
+  >>> mut_iter = knot_mutations.by_size(2, build=False)
+  >>> next(mut_iter)
+  ('11a19', '11a25')
+  >>> next(mut_iter)
+  ('11a19@Mirror', '11a25@Mirror')
+  >>> next(mut_iter)
+  ('11a24', '11a26')
+
+Again, the map forgetting the chirality of knots is applied by passing the flag :code:`with_chiral=False`::
+
+  >>> mut_iter = knot_mutations.by_size(2, with_chiral=False, build=False)
+  >>> next(mut_iter)
+  ('11a19', '11a25')
+  >>> next(mut_iter)
+  ('11a24', '11a26')
+
+This gives an easy way to check the number of mutation classes with a given size::
+
+  >>> len(list(by_size(4, build=False)))
+  51452
+  >>> len(list(by_size(4, with_chiral=False, build=False)))
+  25677
+
+Note that the above two commands would take a while if :code:`build=True` is used due to the cost of building knots in :code:`Spherogram`.
 
 To read mutation certificates in the database::
+
   >>> knot_mutations.certs_from('11n34')
   [Mutation cert from 11n34 to 11n42 with 5 + 6 crossings]
   >>> cert = _[0]
@@ -53,8 +125,6 @@ The following iterates through the first 10 certificates stored in the database:
   Mutation cert from 11n34 to 11n42 with 5 + 6 crossings,
   Mutation cert from 11n42 to 11n34 with 5 + 6 crossings]
 
-See the docstrings of the functions for more details.
-
 This module uses Spherogram to build knots automatically. However, SnapPy needs to be imported explicitly if one wants to build exteriors of knots::
 
   >>> import knot_mutations, snappy
@@ -65,16 +135,14 @@ This module uses Spherogram to build knots automatically. However, SnapPy needs 
   >>> K2.exterior().identify()
   [11_58(0,0), K11n42(0,0), K11n42(0,0)]
 
+Raw Data
+========
+
 The raw source for the databases are in::
   
   data/csv
 
 stored as compressed CSV files for the potential convenience of other users. 
 
-Supplementary material
-========
 
-The data in this repository came from the paper "*Table of mutant knots with at most 16 crossings*", `arXiv <todo>`_.
-
-The code that generated the mutation data can be found at `knot-mutation-certificates <https://github.com/dustbringer/knot-mutation-certificates>`_.
 

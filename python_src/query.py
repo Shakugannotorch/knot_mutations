@@ -50,7 +50,7 @@ def build_knot_with_chiral(name):
 
 
 def _sort_key_tup(tup):
-    name = tup[0].split('@')[0]
+    name = tup[0].split("@")[0]
 
     for s in ("a", "n"):
         if s in name:
@@ -71,6 +71,14 @@ def _query_by_value(cursor, query, value):
 
 
 def is_chiral(name):
+    """
+    Return the chirality of the given knot in the HTW table.
+
+    >>> is_chiral('4a1')
+    False
+    >>> is_chiral('11n34')
+    True
+    """
     if name[0] == "K":
         name = name[1:]
 
@@ -131,6 +139,13 @@ def lookup(name, with_chiral=True, build=True):
 
     >>> lookup('12n365', with_chiral=False, build=False)
     ('12n364', '12n365')
+
+    Forgetting the chirality may change sizes of mutation classes.
+
+    >>> lookup('14a506', build=False)
+    ('14a486', '14a506', '14a506@Mirror', '14a731')
+    >>> lookup('14a506', with_chiral=False, build=False)
+    ('14a486', '14a506', '14a731')
     """
 
     if name[0] == "K":
@@ -165,13 +180,27 @@ def by_size(size, with_chiral=True, build=True):
     6
 
     Yield plain string tuples if build=False. This is recommended
-    to obtain the counts for sizes, since building would be slow if 
+    to obtain the counts for sizes, since building would be slow if
     the number of classes is large.
+
+    >>> mut_iter = by_size(2, build=False)
+    >>> next(mut_iter)
+    ('11a19', '11a25')
+    >>> next(mut_iter)
+    ('11a19@Mirror', '11a25@Mirror')
+    >>> next(mut_iter)
+    ('11a24', '11a26')
 
     >>> len(list(by_size(4, build=False)))
     51452
-    
+
     Return the tuples without chirality information if with_chiral=False.
+
+    >>> mut_iter = by_size(2, with_chiral=False, build=False)
+    >>> next(mut_iter)
+    ('11a19', '11a25')
+    >>> next(mut_iter)
+    ('11a24', '11a26')
 
     >>> len(list(by_size(4, with_chiral=False, build=False)))
     25677

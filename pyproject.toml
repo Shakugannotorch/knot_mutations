@@ -11,7 +11,7 @@ authors = [
     {name = "Stavros Garoufalidis", email = "stavros@mpim-bonn.mpg.de"},
     {name = "Shana Li", email = "yl202@illinois.edu"},
     {name = "Daniel Tubbenhauer", email = "daniel.tubbenhauer@sydney.edu.au"},
-    {name = "Victor Zhang", email = "victor.l.zhang@unsw.edu.au"}
+    {name = "Victor L. Zhang", email = "victor.l.zhang@unsw.edu.au"}
 ]
 readme = "README.rst"
 license = "GPL-3.0-or-later"
