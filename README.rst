@@ -70,3 +70,11 @@ The raw source for the tables are in::
   data/csv
 
 stored as plain text CSV files for the potential convenience of other users. 
+
+Supplementary material
+========
+
+The data in this repository came from the paper "*Table of mutant knots with at most 16 crossings*", `arXiv <todo>`_.
+
+The code that generated the mutation data can be found at `knot-mutation-certificates <https://github.com/dustbringer/knot-mutation-certificates>`_.
+
