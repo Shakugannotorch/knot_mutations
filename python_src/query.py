@@ -49,7 +49,65 @@ def build_knot_with_chiral(name):
     return K
 
 
-def lookup(name, build=True):
+def _sort_key_tup(tup):
+    name = tup[0].split('@')[0]
+
+    for s in ("a", "n"):
+        if s in name:
+            c, i = name.split(s)
+            return [int(c), s, int(i)]
+
+
+def _query_by_value(cursor, query, value):
+    try:
+        cursor.execute(query, (value,))
+        return cursor.fetchall()
+    except sqlite3.Error as e:
+        raise e
+    except IndexError as e:
+        raise ValueError(f"Unknown knot name: {value}")
+    finally:
+        cursor.close()
+
+
+def is_chiral(name):
+    if name[0] == "K":
+        name = name[1:]
+
+    cursor = _classes_conn.cursor()
+
+    query = f"SELECT chiral FROM mutation_classes WHERE name = ?"
+
+    # `chiral` is stored as an INTEGER (0/1), so sqlite3 already returns an int.
+    ans = bool(_query_by_value(cursor=cursor, query=query, value=name)[0][0])
+
+    return ans
+
+
+def _contain_achiral(tup):
+    for name in tup:
+        name = name.split("@")[0]
+        if not is_chiral(name):
+            return True
+
+    return False
+
+
+def _apply_mirror(tup):
+    mtup = []
+
+    for name in tup:
+        is_mirror = "@" in name
+        um_name = name.split("@")[0]
+        if is_mirror:
+            mtup.append(um_name)
+        else:
+            mtup.append(um_name + "@Mirror")
+
+    return tuple(mtup)
+
+
+def lookup(name, with_chiral=True, build=True):
     """
     Returns the mutation class the given knot is in as a tuple of knots.
 
@@ -68,6 +126,11 @@ def lookup(name, build=True):
     ('11n34', '11n42')
     >>> lookup('12n365', build=False)
     ('12n364', '12n365@Mirror')
+
+    Return the tuple without chirality information if with_chiral=False.
+
+    >>> lookup('12n365', with_chiral=False, build=False)
+    ('12n364', '12n365')
     """
 
     if name[0] == "K":
@@ -77,28 +140,73 @@ def lookup(name, build=True):
 
     query = f"""
         SELECT
-            mutation_class
+            mutation_class_HTW{'_plus' if with_chiral else ''}
         FROM
             mutation_classes
         WHERE
             name = ?
     """
 
-    try:
-        cursor.execute(query, (name,))
+    ans = ast.literal_eval(
+        _query_by_value(cursor=cursor, query=query, value=name)[0][0]
+    )
 
-        ans = ast.literal_eval(cursor.fetchall()[0][0])
+    if not build:
+        return ans
+    else:
+        return tuple(build_knot_with_chiral(K) for K in ans)
 
+
+def by_size(size, with_chiral=True, build=True):
+    """
+    Iterates through all mutation classes with the given size.
+
+    >>> len(list(by_size(9)))
+    6
+
+    Yield plain string tuples if build=False. This is recommended
+    to obtain the counts for sizes, since building would be slow if 
+    the number of classes is large.
+
+    >>> len(list(by_size(4, build=False)))
+    51452
+    
+    Return the tuples without chirality information if with_chiral=False.
+
+    >>> len(list(by_size(4, with_chiral=False, build=False)))
+    25677
+    """
+    size = int(size)
+
+    cursor = _classes_conn.cursor()
+
+    query = f"""
+        SELECT
+            mutation_class_HTW{'_plus' if with_chiral else ''}
+        FROM
+            mutation_classes
+        WHERE
+            mutation_size_HTW{'_plus' if with_chiral else ''} = ?
+    """
+
+    res = _query_by_value(cursor=cursor, query=query, value=size)
+    res = set(res)
+    res = [ast.literal_eval(tup[0]) for tup in res]
+
+    if with_chiral:
+        ans = []
+        for tup in sorted(res, key=_sort_key_tup):
+            ans.append(tup)
+            if not _contain_achiral(tup):
+                ans.append(_apply_mirror(tup))
+    else:
+        ans = sorted(res, key=_sort_key_tup)
+
+    for tup in ans:
         if not build:
-            return ans
+            yield tup
         else:
-            return tuple(build_knot_with_chiral(K) for K in ans)
-    except sqlite3.Error as e:
-        raise e
-    except IndexError as e:
-        raise ValueError(f"Unknown knot name: {name}")
-    finally:
-        cursor.close()
+            yield tuple(build_knot_with_chiral(K) for K in tup)
 
 
 def certs_from(src_name, build=True):

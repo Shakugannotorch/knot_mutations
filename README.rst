@@ -65,11 +65,11 @@ This module uses Spherogram to build knots automatically. However, SnapPy needs 
   >>> K2.exterior().identify()
   [11_58(0,0), K11n42(0,0), K11n42(0,0)]
 
-The raw source for the tables are in::
+The raw source for the databases are in::
   
   data/csv
 
-stored as plain text CSV files for the potential convenience of other users. 
+stored as compressed CSV files for the potential convenience of other users. 
 
 Supplementary material
 ========
