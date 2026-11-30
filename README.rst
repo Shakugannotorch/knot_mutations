@@ -135,6 +135,15 @@ This module automatically uses :code:`Spherogram` to build knots. In contrast, :
   >>> K2.exterior().identify()
   [11_58(0,0), K11n42(0,0), K11n42(0,0)]
 
+Remarks
+========
+
+As of current our data have not included certificates for the following three alternating mutation classes resolved using `Greene's invariant <https://arxiv.org/abs/1103.0487>`_ ::
+
+  ('16a27351', '16a27504')
+  ('16a16747', '16a16747@Mirror', '16a19960', '16a20777')
+  ('16a258335', '16a258335@Mirror', '16a259485', '16a259789')
+
 Raw Data
 ========
 
