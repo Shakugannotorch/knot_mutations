@@ -125,7 +125,7 @@ The following iterates through the first 10 certificates stored in the database:
   Mutation cert from 11n34 to 11n42 with 5 + 6 crossings,
   Mutation cert from 11n42 to 11n34 with 5 + 6 crossings]
 
-This module uses Spherogram to build knots automatically. However, SnapPy needs to be imported explicitly if one wants to build exteriors of knots::
+This module automatically uses :code:`Spherogram` to build knots. In contrast, :code:`SnapPy` needs to be imported explicitly if one wants to build exteriors of knots::
 
   >>> import knot_mutations, snappy
   >>> cert = knot_mutations.certs_from('11n34')[0]
