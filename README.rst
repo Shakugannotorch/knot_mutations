@@ -3,7 +3,7 @@ Database of Conway mutations of knots up to 16 crossings
 
 This repository stores the database of Conway mutation classes and their certificates for all prime knots up to 16 crossings, accompanying the paper
 
-  Stavros Garoufalidis, Shana Yunsheng Li, Daniel Tubbenhauer, and Victor L. Zhang, *Table of mutant knots with at most 16 crossings*, `arXiv <todo>`_.
+  Stavros Garoufalidis, Shana Yunsheng Li, Daniel Tubbenhauer, and Victor L. Zhang, *Table of mutant knots with at most 16 crossings*, `arXiv <https://arxiv.org/abs/2611.40636>`_.
 
 and includes the source code for the Python module :code:`knot_mutations` 
 which packages them up for use.
@@ -154,4 +154,32 @@ The raw source for the databases are in::
 stored as compressed CSV files for the potential convenience of other users. 
 
 
+How to cite
+========
+
+If you used this data in your work, please cite it as (replacing the hash with the commit you used)
+
+.. code:: bibtex
+
+  @misc{GaLiTuZh-knot-mutation-data,
+    author={Stavros Garoufalidis and Shana Yunsheng Li and Daniel Tubbenhauer and Victor L. Zhang},
+    title = {Knot mutation data for the paper {Table of mutant knots with at most 16 crossings}},
+    year = {2026},
+    url = {https://github.com/Shakugannotorch/knot_mutations/tree/f7f717cfc955c3b45aad7563349a3c0aca7c01ec}
+  }
+
+
+If you used our methods in your work, please cite it as
+
+.. code:: bibtex
+
+  @misc{garoufalidis2026tablemutantknots16,
+        title={Table of mutant knots with at most 16 crossings}, 
+        author={Stavros Garoufalidis and Shana Yunsheng Li and Daniel Tubbenhauer and Victor L. Zhang},
+        year={2026},
+        eprint={2611.40636},
+        archivePrefix={arXiv},
+        primaryClass={math.GT},
+        url={https://arxiv.org/abs/2611.40636}, 
+  }
 
