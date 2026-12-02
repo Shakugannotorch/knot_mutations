@@ -111,7 +111,7 @@ To read mutation certificates in the database::
 
 where :code:`cert.knots()` recreates the knots from the certificate itself.
 
-The following iterates through the first 10 certificates stored in the database:
+The following iterates through the first 10 certificates stored in the database::
 
   >>> [cert for _, cert in zip(range(10), knot_mutations.iter_certs())]
   [Mutation cert from 11a19 to 11a25 with 5 + 6 crossings,
@@ -157,19 +157,7 @@ stored as compressed CSV files for the potential convenience of other users.
 How to cite
 ========
 
-If you used this data in your work, please cite it as (replacing the hash with the commit you used)
-
-.. code:: bibtex
-
-  @misc{GaLiTuZh-knot-mutation-data,
-    author={Stavros Garoufalidis and Shana Yunsheng Li and Daniel Tubbenhauer and Victor L. Zhang},
-    title = {Knot mutation data for the paper {Table of mutant knots with at most 16 crossings}},
-    year = {2026},
-    url = {https://github.com/Shakugannotorch/knot_mutations/tree/f7f717cfc955c3b45aad7563349a3c0aca7c01ec}
-  }
-
-
-If you used our methods in your work, please cite it as
+If you used this data in your work, please cite the paper it accompanies as
 
 .. code:: bibtex
 
@@ -183,3 +171,15 @@ If you used our methods in your work, please cite it as
         url={https://arxiv.org/abs/2611.40636}, 
   }
 
+If in addition you want to cite this repository explicitly, please cite it as
+
+.. code:: bibtex
+
+  @misc{GaLiTuZh-knot-mutation-data,
+    author={Stavros Garoufalidis and Shana Yunsheng Li and Daniel Tubbenhauer and Victor L. Zhang},
+    title = {Knot mutation data for the paper {Table of mutant knots with at most 16 crossings}},
+    year = {2026},
+    publisher = {GitHub},
+    journal = {GitHub repository},
+    howpublished = {\url{https://github.com/Shakugannotorch/knot_mutations}},
+  }
