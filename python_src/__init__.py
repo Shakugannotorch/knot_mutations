@@ -1,11 +1,11 @@
-__version__ = "0.41"
+__version__ = "0.43"
 
 
 def version():
     return __version__
 
 
-from .certificate import Certificate
+from .certificate import Certificate, perform_mutation
 
 from .query import (
     is_chiral,
